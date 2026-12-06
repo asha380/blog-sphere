@@ -1,27 +1,31 @@
-let express=require('express')
-let mainRoute=require('./src/routes/mian.route')
+let express = require('express');
+let mainRoute = require('./src/routes/mian.route');
 require('dotenv').config();
-let cors=require('cors')
-let app=express()
-let mongoose=require('mongoose')
-let port=3000
+let cors = require('cors');
+let app = express();
+let mongoose = require('mongoose');
+let port = process.env.PORT || 3000;
 
-// json undefine
-app.use(express.json())
-// port block
-app.use(cors())
+app.use(express.json());
+app.use(cors());
 
-
-let dburl=process.env.dbURL
+let dburl = process.env.dbURL;
 mongoose.connect(dburl)
-.then(()=>console.log('db connected'))
-.catch((e)=>console.log('error :',e))
+  .then(() => console.log('db connected'))
+  .catch((e) => console.log('error :', e));
 
+// Health check route
+app.get('/', (req, res) => {
+  res.send('BlogSphere Backend API is running!');
+});
 
-app.use('/api',mainRoute)
+app.use('/api', mainRoute);
 
+// Local development ke liye listen, Vercel par serverless export
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log('server running on port :', port);
+  });
+}
 
-
-app.listen(port,()=>{
-    console.log('server runing on port :',port)
-})
+module.exports = app;
