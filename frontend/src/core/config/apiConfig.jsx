@@ -1,7 +1,7 @@
 import axios from 'axios'
 
  let apiconfig= axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'https://blog-sphere-api.vercel.app/api',
   timeout: 10000, // Optional timeout in milliseconds
   headers: { 'Content-Type': 'application/json' }
 });
